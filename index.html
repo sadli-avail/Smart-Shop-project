@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartShop - Your Online Shopping Destination</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Navbar -->
+    <nav id="navbar" class="bg-white shadow-md sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-blue-600">
+                    <i class="fas fa-shopping-bag mr-2"></i>SmartShop
+                </div>
+                
+                <!-- Desktop Menu -->
+                <ul class="hidden md:flex space-x-8 font-medium">
+                    <li><a href="#home" class="nav-link text-blue-600 hover:text-blue-800 transition">Home</a></li>
+                    <li><a href="#products" class="nav-link hover:text-blue-600 transition">Products</a></li>
+                    <li><a href="#reviews" class="nav-link hover:text-blue-600 transition">Reviews</a></li>
+                    <li><a href="#contact" class="nav-link hover:text-blue-600 transition">Contact</a></li>
+                </ul>
+                
+                <!-- Balance and Cart -->
+                <div class="flex items-center space-x-4">
+                    <div class="bg-green-100 px-4 py-2 rounded-lg">
+                        <span class="text-sm font-semibold">Balance: </span>
+                        <span id="userBalance" class="text-green-700 font-bold">1000</span>
+                        <span class="text-sm font-semibold"> BDT</span>
+                    </div>
+                    <button id="addMoneyBtn" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition">
+                        <i class="fas fa-plus mr-1"></i>Add Money
+                    </button>
+                    <button id="cartToggle" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition relative">
+                        <i class="fas fa-shopping-cart mr-2"></i>Cart
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">0</span>
+                    </button>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" class="md:hidden text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <ul id="mobileMenu" class="md:hidden hidden mt-4 space-y-2 font-medium">
+                <li><a href="#home" class="block py-2 nav-link text-blue-600 hover:bg-gray-100 px-4 rounded">Home</a></li>
+                <li><a href="#products" class="block py-2 nav-link hover:bg-gray-100 px-4 rounded">Products</a></li>
+                <li><a href="#reviews" class="block py-2 nav-link hover:bg-gray-100 px-4 rounded">Reviews</a></li>
+                <li><a href="#contact" class="block py-2 nav-link hover:bg-gray-100 px-4 rounded">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Banner Section -->
+    <section id="home" class="relative overflow-hidden bg-gray-900">
+        <div class="banner-container relative h-96 md:h-[500px]">
+            <div class="banner-slide absolute w-full h-full transition-opacity duration-1000">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&h=500&fit=crop" 
+                     alt="Banner 1" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">Welcome to SmartShop</h1>
+                        <p class="text-xl md:text-2xl mb-6">Your One-Stop Shopping Destination</p>
+                        <a href="#products" class="bg-blue-500 text-white px-8 py-3 rounded-full hover:bg-blue-600 transition inline-block">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-slide absolute w-full h-full transition-opacity duration-1000 opacity-0">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=500&fit=crop" 
+                     alt="Banner 2" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">Exclusive Deals</h1>
+                        <p class="text-xl md:text-2xl mb-6">Up to 50% Off on Selected Items</p>
+                        <a href="#products" class="bg-red-500 text-white px-8 py-3 rounded-full hover:bg-red-600 transition inline-block">
+                            Grab Deals
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-slide absolute w-full h-full transition-opacity duration-1000 opacity-0">
+                <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=1200&h=500&fit=crop" 
+                     alt="Banner 3" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">New Arrivals</h1>
+                        <p class="text-xl md:text-2xl mb-6">Discover Latest Fashion Trends</p>
+                        <a href="#products" class="bg-green-500 text-white px-8 py-3 rounded-full hover:bg-green-600 transition inline-block">
+                            Explore Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-slide absolute w-full h-full transition-opacity duration-1000 opacity-0">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=500&fit=crop" 
+                     alt="Banner 4" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">Electronics Sale</h1>
+                        <p class="text-xl md:text-2xl mb-6">Premium Quality at Best Prices</p>
+                        <a href="#products" class="bg-purple-500 text-white px-8 py-3 rounded-full hover:bg-purple-600 transition inline-block">
+                            Shop Electronics
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Banner Controls -->
+            <button id="prevBanner" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-3 transition">
+                <i class="fas fa-chevron-left text-2xl"></i>
+            </button>
+            <button id="nextBanner" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-3 transition">
+                <i class="fas fa-chevron-right text-2xl"></i>
+            </button>
+            
+            <!-- Banner Indicators -->
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                <span class="banner-indicator w-3 h-3 rounded-full bg-white cursor-pointer"></span>
+                <span class="banner-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 cursor-pointer"></span>
+                <span class="banner-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 cursor-pointer"></span>
+                <span class="banner-indicator w-3 h-3 rounded-full bg-white bg-opacity-50 cursor-pointer"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="container mx-auto px-4 py-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">Our Products</h2>
+        
+        <!-- Search and Filter -->
+        <div class="mb-8 flex flex-col md:flex-row gap-4 justify-between items-center">
+            <div class="w-full md:w-96">
+                <div class="relative">
+                    <input type="text" id="searchInput" placeholder="Search products..." 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <i class="fas fa-search absolute right-4 top-4 text-gray-400"></i>
+                </div>
+            </div>
+            
+            <div class="flex gap-4 flex-wrap justify-center">
+                <button class="category-filter bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition" data-category="all">
+                    All Products
+                </button>
+                <button class="category-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 transition" data-category="electronics">
+                    Electronics
+                </button>
+                <button class="category-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 transition" data-category="jewelery">
+                    Jewelery
+                </button>
+                <button class="category-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 transition" data-category="men's clothing">
+                    Men's Clothing
+                </button>
+                <button class="category-filter bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 transition" data-category="women's clothing">
+                    Women's Clothing
+                </button>
+            </div>
+        </div>
+        
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="text-center py-12">
+            <i class="fas fa-spinner fa-spin text-4xl text-blue-500"></i>
+            <p class="mt-4 text-gray-600">Loading products...</p>
+        </div>
+        
+        <!-- Products Grid -->
+        <div id="productsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Products will be loaded here dynamically -->
+        </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white border-b p-4 flex justify-between items-center">
+                <h3 class="text-2xl font-bold">Shopping Cart</h3>
+                <button id="closeCart" class="text-2xl hover:text-red-500 transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="cartItems" class="p-4">
+                <p class="text-center text-gray-500 py-8">Your cart is empty</p>
+            </div>
+            
+            <div class="border-t p-4 bg-gray-50">
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Subtotal:</span>
+                        <span id="cartSubtotal" class="font-semibold">0 BDT</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Delivery Charge:</span>
+                        <span id="cartDelivery" class="font-semibold">0 BDT</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Shipping Cost:</span>
+                        <span id="cartShipping" class="font-semibold">0 BDT</span>
+                    </div>
+                    <div class="flex justify-between text-green-600">
+                        <span>Discount:</span>
+                        <span id="cartDiscount" class="font-semibold">0 BDT</span>
+                    </div>
+                    <div class="border-t pt-2 flex justify-between text-lg font-bold">
+                        <span>Total:</span>
+                        <span id="cartTotal" class="text-blue-600">0 BDT</span>
+                    </div>
+                </div>
+                
+                <div class="flex gap-2 mb-4">
+                    <input type="text" id="couponInput" placeholder="Enter coupon code" 
+                           class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button id="applyCoupon" class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                        Apply
+                    </button>
+                </div>
+                
+                <div id="couponMessage" class="mb-4 text-sm"></div>
+                
+                <button id="checkoutBtn" class="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition font-semibold">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="bg-gray-100 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">Customer Reviews</h2>
+            
+            <div class="relative max-w-4xl mx-auto">
+                <div class="review-container overflow-hidden">
+                    <div id="reviewsSlider" class="flex transition-transform duration-500">
+                        <!-- Reviews will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Review Controls -->
+                <button id="prevReview" class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 md:-translate-x-12 bg-white shadow-lg rounded-full p-3 hover:bg-gray-100 transition">
+                    <i class="fas fa-chevron-left text-xl"></i>
+                </button>
+                <button id="nextReview" class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 md:translate-x-12 bg-white shadow-lg rounded-full p-3 hover:bg-gray-100 transition">
+                    <i class="fas fa-chevron-right text-xl"></i>
+                </button>
+                
+                <!-- Review Indicators -->
+                <div id="reviewIndicators" class="flex justify-center mt-6 space-x-2">
+                    <!-- Indicators will be added dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">About SmartShop</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-8 mb-8">
+                    <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                        SmartShop is your trusted online shopping destination, offering a wide range of quality products at competitive prices. 
+                        We believe in making online shopping easy, secure, and enjoyable for everyone.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Our mission is to provide customers with the best shopping experience through excellent product selection, 
+                        reliable service, and innovative features that make shopping smarter and more convenient.
+                    </p>
+                </div>
+                
+                <h3 class="text-2xl font-bold text-center mb-6">Our Team</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white border rounded-lg p-6 text-center hover:shadow-lg transition">
+                        <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-3xl text-white"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Team Member 1</h4>
+                        <p class="text-gray-600">Project Lead</p>
+                    </div>
+                    <div class="bg-white border rounded-lg p-6 text-center hover:shadow-lg transition">
+                        <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-3xl text-white"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Team Member 2</h4>
+                        <p class="text-gray-600">Frontend Developer</p>
+                    </div>
+                    <div class="bg-white border rounded-lg p-6 text-center hover:shadow-lg transition">
+                        <div class="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-3xl text-white"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Team Member 3</h4>
+                        <p class="text-gray-600">UI/UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">Contact Us</h2>
+            
+            <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-8">
+                <form id="contactForm">
+                    <div class="mb-6">
+                        <label for="contactName" class="block text-gray-700 font-semibold mb-2">Name</label>
+                        <input type="text" id="contactName" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               placeholder="Your name">
+                        <p id="nameError" class="text-red-500 text-sm mt-1 hidden">Please enter your name</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="contactEmail" class="block text-gray-700 font-semibold mb-2">Email</label>
+                        <input type="email" id="contactEmail" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               placeholder="your.email@example.com">
+                        <p id="emailError" class="text-red-500 text-sm mt-1 hidden">Please enter a valid email</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="contactMessage" class="block text-gray-700 font-semibold mb-2">Message</label>
+                        <textarea id="contactMessage" rows="5"
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                  placeholder="Your message"></textarea>
+                        <p id="messageError" class="text-red-500 text-sm mt-1 hidden">Please enter your message</p>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition font-semibold">
+                        Send Message
+                    </button>
+                </form>
+                
+                <div id="thankYouMessage" class="hidden mt-6 p-4 bg-green-100 border border-green-400 rounded-lg text-center">
+                    <i class="fas fa-check-circle text-green-600 text-3xl mb-2"></i>
+                    <h3 class="text-xl font-bold text-green-800 mb-2">Thank You!</h3>
+                    <p class="text-green-700">We have received your message and will get back to you soon.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-shopping-bag mr-2"></i>SmartShop
+                    </h3>
+                    <p class="text-gray-400">Your trusted online shopping destination for quality products at great prices.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-white transition">Products</a></li>
+                        <li><a href="#reviews" class="text-gray-400 hover:text-white transition">Reviews</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Customer Service</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Track Order</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i>+880 1234-567890</li>
+                        <li><i class="fas fa-envelope mr-2"></i>info@smartshop.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Chittagong, Bangladesh</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 5 SmartShop. All rights reserved. Developed with <i class="fas fa-heart text-red-500"></i> by Faruk Sadli</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-blue-500 text-white w-12 h-12 rounded-full shadow-lg hover:bg-blue-600 transition hidden items-center justify-center z-40">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+</html>
